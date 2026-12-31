@@ -715,10 +715,11 @@ button {
 
 .card-price {
   font-family: var(--font-serif);
-  font-size: 27px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.1;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .card-price span {
