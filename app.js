@@ -43,20 +43,17 @@
 
   // Formatting Helpers
   function formatPrice(property) {
-    const formatted = new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-      maximumFractionDigits: 0,
-    }).format(property.price);
+    const formatted = `₦${Number(property.price).toLocaleString("en-US")}`;
     return property.mode === "rent" ? `${formatted} <span>/ mo</span>` : formatted;
   }
 
   function formatPlainPrice(amount, mode) {
-    if (mode === "rent" || amount <= 20000) {
-      return `Up to $${Number(amount).toLocaleString("en-US")}/mo`;
-    }
     const millions = amount / 1_000_000;
-    return `Up to $${millions % 1 === 0 ? millions.toFixed(0) : millions.toFixed(1)}M`;
+    const label = `${millions % 1 === 0 ? millions.toFixed(0) : Number(millions.toFixed(2))}M`;
+    if (mode === "rent" || amount <= 5_000_000) {
+      return `Up to ₦${label}/mo`;
+    }
+    return `Up to ₦${label}`;
   }
 
   function capitalize(str) {
@@ -97,7 +94,7 @@
 
       if (state.maxPrice !== "") {
         const cap = Number(state.maxPrice);
-        if (state.mode === "all" && cap <= 20000) {
+        if (state.mode === "all" && cap <= 5_000_000) {
           if (item.mode !== "rent" || item.price > cap) return false;
         } else {
           if (item.price > cap) return false;
