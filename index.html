@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RealEstate — Residential Sales &amp; Rentals</title>
+  <meta
+    name="description"
+    content="Curated residential sales and rentals. Discover thoughtfully crafted houses, condos, and apartments with RealEstate."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="RealEstate Home">
+        <span class="brand-name">RealEstate</span>
+        <span class="brand-sub">Sales &amp; Rentals</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="#listings" data-nav-mode="sale">Buy</a>
+        <a href="#listings" data-nav-mode="rent">Rent</a>
+        <a href="#neighborhoods">Neighborhoods</a>
+        <a href="#about">Advisory</a>
+        <a href="#contact" class="nav-cta">Inquire</a>
+      </nav>
+
+      <button
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Featured residence search">
+      <div class="hero-media" aria-hidden="true">
+        <img src="images/hero.jpg" alt="" class="hero-img" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="eyebrow hero-eyebrow">Residential Brokerage &amp; Advisory</p>
+        <h1 class="hero-title">
+          Homes chosen for light,<br />
+          craft, and <em>lasting quiet.</em>
+        </h1>
+        <p class="hero-subtitle">
+          Curated houses, condos, and apartments for sale and lease across distinctive neighborhoods.
+        </p>
+      </div>
+
+      <!-- Floating Search & Filter Panel -->
+      <div class="container search-panel-wrap">
+        <form class="search-panel" id="searchForm" role="search" aria-label="Filter property listings">
+          <div class="mode-toggle" role="tablist" aria-label="Listing type">
+            <button type="button" class="mode-btn is-active" data-mode="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="mode-btn" data-mode="sale" role="tab" aria-selected="false">Buy</button>
+            <button type="button" class="mode-btn" data-mode="rent" role="tab" aria-selected="false">Rent</button>
+          </div>
+
+          <div class="search-fields">
+            <div class="field field-location">
+              <label for="locationInput">Location or Keyword</label>
+              <div class="input-with-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.5-3.5" />
+                </svg>
+                <input
+                  type="text"
+                  id="locationInput"
+                  name="location"
+                  placeholder="City, neighborhood, or street…"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="typeSelect">Property Type</label>
+              <select id="typeSelect" name="type">
+                <option value="all">All Types</option>
+                <option value="house">House</option>
+                <option value="condo">Condo</option>
+                <option value="apartment">Apartment</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="bedsSelect">Bedrooms</label>
+              <select id="bedsSelect" name="beds">
+                <option value="0">Any Beds</option>
+                <option value="1">1+ Bedroom</option>
+                <option value="2">2+ Bedrooms</option>
+                <option value="3">3+ Bedrooms</option>
+                <option value="4">4+ Bedrooms</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="priceSelect">Max Price</label>
+              <select id="priceSelect" name="maxPrice">
+                <!-- Populated dynamically based on Buy / Rent / All -->
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary search-submit">
+              Search Homes
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Listings Section -->
+    <section class="listings-section" id="listings">
+      <div class="container">
+        <div class="section-header listings-header">
+          <div>
+            <p class="eyebrow">Current Portfolio</p>
+            <h2 class="section-title" id="listingsHeading">Curated Residences</h2>
+          </div>
+
+          <div class="listings-controls">
+            <span class="result-count" id="resultCount" aria-live="polite">Showing 6 residences</span>
+            <label class="sort-wrap" for="sortSelect">
+              <span class="sr-only">Sort listings</span>
+              <select id="sortSelect" name="sort">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="newest">Newest Listed</option>
+                <option value="sqft-desc">Largest Area</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Quick filter pills -->
+        <div class="filter-bar">
+          <div class="quick-pills" role="group" aria-label="Quick filters">
+            <button type="button" class="pill is-active" data-quick="all">All Homes</button>
+            <button type="button" class="pill" data-quick="house">Houses</button>
+            <button type="button" class="pill" data-quick="condo">Condos</button>
+            <button type="button" class="pill" data-quick="apartment">Apartments</button>
+            <button type="button" class="pill" data-quick="open-house">Open House</button>
+          </div>
+
+          <div class="active-filters" id="activeFilters" aria-live="polite"></div>
+        </div>
+
+        <!-- Grid -->
+        <div class="property-grid" id="propertyGrid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="eyebrow">No Matches Found</p>
+          <h3>We couldn’t find residences matching those criteria.</h3>
+          <p>Try widening your price range, selecting fewer bedrooms, or clearing your search term.</p>
+          <button type="button" class="btn btn-outline" id="resetEmptyBtn">Reset All Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Neighborhoods Section -->
+    <section class="neighborhoods-section" id="neighborhoods">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Where We Represent</p>
+            <h2 class="section-title">Featured Neighborhoods</h2>
+          </div>
+          <p class="section-lead">
+            Select a neighborhood below to view currently available homes for sale and lease.
+          </p>
+        </div>
+
+        <div class="neighborhood-grid" id="neighborhoodGrid"></div>
+      </div>
+    </section>
+
+    <!-- Editorial About Section -->
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-media">
+          <img src="images/prop-5.jpg" alt="Bright sunlit kitchen with marble island and warm oak cabinetry" />
+        </div>
+
+        <div class="about-content">
+          <p class="eyebrow">Our Approach</p>
+          <h2 class="section-title">An unhurried approach to finding home.</h2>
+          <p class="about-copy">
+            At RealEstate, we specialize in architecturally thoughtful residences—from sunlit brownstones and hillside retreats to serene full-floor apartments. Whether you are purchasing a long-term family home or leasing in a new city, every listing is vetted for proportion, natural light, and lasting craftsmanship.
+          </p>
+
+          <div class="metrics-row">
+            <div class="metric">
+              <span class="metric-value">$420M+</span>
+              <span class="metric-label">Residential Sales Volume</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">18 Yrs</span>
+              <span class="metric-label">Neighborhood Expertise</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">96%</span>
+              <span class="metric-label">Client Referral Rate</span>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn btn-primary">Speak With an Advisor</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <p class="eyebrow contact-eyebrow">Private Inquiries</p>
+          <h2 class="section-title contact-title">Let’s find your next address.</h2>
+          <p class="contact-copy">
+            Reach out to schedule a private viewing, receive off-market listings, or discuss leasing and selling options with our residential team.
+          </p>
+
+          <dl class="contact-details">
+            <div>
+              <dt>Office</dt>
+              <dd>418 Mercer Row, Suite 300<br />San Francisco &amp; New York</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href="tel:+14155550194">+1 (415) 555-0194</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:advisory@realestate.com">advisory@realestate.com</a></dd>
+            </div>
+            <div>
+              <dt>Hours</dt>
+              <dd>Monday – Saturday, 9:00 AM – 6:30 PM</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contactName">Full Name</label>
+              <input type="text" id="contactName" name="name" placeholder="Claire Bennett" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" name="email" placeholder="claire@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contactInterest">I am interested in</label>
+            <select id="contactInterest" name="interest">
+              <option value="buying">Purchasing a Residence</option>
+              <option value="renting">Leasing a Residence</option>
+              <option value="selling">Selling or Valuation</option>
+              <option value="general">General Advisory</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contactMessage">Message</label>
+            <textarea
+              id="contactMessage"
+              name="message"
+              rows="4"
+              placeholder="Tell us about your preferred neighborhoods, timeline, or property requirements…"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-light">Send Inquiry</button>
+          <p class="form-feedback" id="contactFeedback" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">RealEstate</span>
+        <span class="footer-tagline">Curated Residential Sales &amp; Leasing</span>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#listings" data-nav-mode="sale">Buy</a>
+        <a href="#listings" data-nav-mode="rent">Rent</a>
+        <a href="#neighborhoods">Neighborhoods</a>
+        <a href="#about">Advisory</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <p class="footer-copy">&copy; 2026 RealEstate. All rights reserved. Equal Housing Opportunity.</p>
+    </div>
+  </footer>
+
+  <!-- Property Detail Modal -->
+  <div
+    class="modal-backdrop"
+    id="propertyModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    hidden
+  >
+    <div class="modal-dialog" role="document">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close property details">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="modal-layout" id="modalContent">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
